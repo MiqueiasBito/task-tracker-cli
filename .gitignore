@@ -1,0 +1,11 @@
+# Saída de compilação do IntelliJ
+out/
+
+# Arquivos .class soltos (de compilar com javac dentro de src)
+*.class
+
+# Configurações locais do IntelliJ (cada um tem as suas)
+.idea/
+
+# Enunciados e anotações de estudo (ficam só no computador)
+estudo/
