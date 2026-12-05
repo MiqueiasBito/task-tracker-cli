@@ -56,6 +56,7 @@ public class Tarefa {
             System.out.println("A tarefa " + getId() + " já está em andamento.");
         } else {
             this.setStatus("in-progress");
+            System.out.println("Tarefa " + getId() + " marcada como em andamento.");
         }
     }
 
@@ -64,6 +65,7 @@ public class Tarefa {
             System.out.println("A tarefa " + getId() + " já está concluída.");
         } else {
             this.setStatus("done");
+            System.out.println("Tarefa " + getId() + " marcada como concluída.");
         }
     }
 
