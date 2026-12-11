@@ -2,22 +2,84 @@ package tarefas;
 
 public class Main {
     public static void main(String[] args) {
-
-
         GerenciadorTarefas g = new GerenciadorTarefas();
+        if (args.length == 0) {
+            System.out.println("Digite um comando.");
+            return;
+        }
 
+        switch (args[0]) {
+            case "add":
+            if (args.length < 2) {
+                System.out.println("Faltou a descrição da tarefa.");
+            } else {
+                g.adicionar(args[1]);
+            }
+            break;
 
-        g.adicionar("Comprar pão");
-        g.adicionar("Ir ao supermercado");
-        g.listar();
-        g.marcarEmAndamento(1);
-        g.marcarConcluida(2);
-        g.listar("done");
+            case "list":
+            if (args.length == 1) {
+                g.listar();
+            } else {
+                g.listar(args[1]);
+            }
+            break;
 
-        GerenciadorTarefas g1 = new GerenciadorTarefas();
+            case "delete":
+            if (args.length < 2) {
+                System.out.println("Faltou o ID da tarefa.");
+            } else {
+                try {
+                    int id = Integer.parseInt(args[1]);
+                    g.remover(id);
+                } catch (NumberFormatException erro) {
+                    System.out.println("ID inválido " + args[1] + ". Informe um número.");
+                }
+            }
+            break;
 
-        g1.listar();
-        g1.marcarEmAndamento(0);
-        g1.marcarConcluida(1);
+            case "mark-in-progress":
+            if (args.length < 2) {
+                System.out.println("Uso: mark-in-progress <id>");
+            } else {
+                try {
+                    int id = Integer.parseInt(args[1]);
+                    g.marcarEmAndamento(id);
+                } catch (NumberFormatException erro) {
+                    System.out.println("ID inválido: " + args[1] + ". Informe um número.");
+                }
+            }
+            break;
+
+            case "mark-done":
+            if (args.length < 2) {
+                System.out.println("Uso: mark-done <id>");
+            } else {
+                try {
+                    int id = Integer.parseInt(args[1]);
+                    g.marcarConcluida(id);
+                } catch (NumberFormatException erro) {
+                    System.out.println("ID inválido: " + args[1] + ". Informe um número.");
+                }
+            }
+            break;
+
+            case "update":
+            if (args.length < 3) {
+                System.out.println("Uso: update <id> \"<nova descrição>\"");
+            } else {
+                try {
+                    int id = Integer.parseInt(args[1]);
+                    g.atualizar(id, args[2]);
+                } catch (NumberFormatException erro) {
+                    System.out.println("ID inválido: " + args[1] + ". Informe um número.");
+                }
+            }
+            break;
+
+            default:
+            System.out.println("Comando desconhecido: " + args[0]);
+            break;
+        }
     }
 }

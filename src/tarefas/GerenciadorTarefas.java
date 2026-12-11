@@ -55,7 +55,7 @@ public class GerenciadorTarefas {
         Tarefa tarefaEncontrada = buscarPorId(id);
 
         if (tarefaEncontrada == null) {
-            System.out.println("Tarefa" + id + " não encontrada.");
+            System.out.println("Tarefa " + id + " não encontrada.");
         } else {
             tarefas.remove(tarefaEncontrada);
             System.out.println("Tarefa " + id + " removida."); 
