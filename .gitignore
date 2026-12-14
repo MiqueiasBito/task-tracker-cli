@@ -9,3 +9,9 @@ out/
 
 # Enunciados e anotações de estudo (ficam só no computador)
 estudo/
+
+# Arquivo de módulo do IntelliJ
+*.iml
+
+# Dados gerados pelo programa ao rodar (recriado na primeira execução)
+tarefas.json
