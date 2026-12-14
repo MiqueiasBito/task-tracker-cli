@@ -18,6 +18,15 @@ public class Tarefa {
         atualizadaEm = criadaEm;
     }
 
+
+    public Tarefa (int id, String descricao, String status, LocalDateTime criadaEm, LocalDateTime atualizadaEm) {
+        this.id = id;
+        this.descricao = descricao;
+        this.status = status;
+        this.criadaEm = criadaEm;
+        this.atualizadaEm = atualizadaEm;
+    }
+
     public int getId() {
         return id;
     }

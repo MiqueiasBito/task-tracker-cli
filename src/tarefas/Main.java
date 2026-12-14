@@ -3,6 +3,8 @@ package tarefas;
 public class Main {
     public static void main(String[] args) {
         GerenciadorTarefas g = new GerenciadorTarefas();
+        g.carregar();
+
         if (args.length == 0) {
             System.out.println("Digite um comando.");
             return;
@@ -14,6 +16,7 @@ public class Main {
                 System.out.println("Faltou a descrição da tarefa.");
             } else {
                 g.adicionar(args[1]);
+                g.salvar();
             }
             break;
 
@@ -32,6 +35,7 @@ public class Main {
                 try {
                     int id = Integer.parseInt(args[1]);
                     g.remover(id);
+                    g.salvar();
                 } catch (NumberFormatException erro) {
                     System.out.println("ID inválido " + args[1] + ". Informe um número.");
                 }
@@ -45,6 +49,7 @@ public class Main {
                 try {
                     int id = Integer.parseInt(args[1]);
                     g.marcarEmAndamento(id);
+                    g.salvar();
                 } catch (NumberFormatException erro) {
                     System.out.println("ID inválido: " + args[1] + ". Informe um número.");
                 }
@@ -58,6 +63,7 @@ public class Main {
                 try {
                     int id = Integer.parseInt(args[1]);
                     g.marcarConcluida(id);
+                    g.salvar();
                 } catch (NumberFormatException erro) {
                     System.out.println("ID inválido: " + args[1] + ". Informe um número.");
                 }
@@ -71,6 +77,7 @@ public class Main {
                 try {
                     int id = Integer.parseInt(args[1]);
                     g.atualizar(id, args[2]);
+                    g.salvar();
                 } catch (NumberFormatException erro) {
                     System.out.println("ID inválido: " + args[1] + ". Informe um número.");
                 }
